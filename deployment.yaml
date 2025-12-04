@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboothello
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboothello
+  template:
+    metadata:
+      labels:
+        app: springboothello
+    spec:
+      containers:
+        - name: springboothello
+          image: springboot-hello-world:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
